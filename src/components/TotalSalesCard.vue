@@ -1,7 +1,9 @@
 <script setup>
 import { computed } from 'vue'
 import { useAnimatedNumber } from '../composables/useAnimatedNumber'
+import { useI18n } from '../composables/useI18n'
 
+const { t } = useI18n()
 const totalSales = useAnimatedNumber(64559.25)
 const percentage = useAnimatedNumber(33.21)
 const totalOrders = useAnimatedNumber(1568)
@@ -18,7 +20,7 @@ const formattedAvg = computed(() => avgPerOrder.value.toFixed(2))
       <div class="flex flex-col xl:flex-row gap-4">
         <div class="flex-1">
           <div class="text-white/40 text-xs font-bold mb-3 flex items-center gap-2">
-            TOTAL SALES <i class="fa fa-info-circle cursor-help"></i>
+            {{ t('totalSales.title') }} <i class="fa fa-info-circle cursor-help"></i>
           </div>
           <div class="flex items-center gap-4 mb-2">
             <h2 class="text-2xl font-bold text-white m-0">${{ formattedSales }}</h2>
@@ -29,19 +31,19 @@ const formattedAvg = computed(() => avgPerOrder.value.toFixed(2))
             </div>
           </div>
           <div class="text-white/40 text-xs mb-3">
-            <i class="fa fa-caret-up text-teal"></i> {{ formattedPercentage }}% compare to last week
+            <i class="fa fa-caret-up text-teal"></i> {{ formattedPercentage }}% {{ t('totalSales.compare') }}
           </div>
           <hr class="border-white/10 mb-3" />
           <div class="grid grid-cols-2 gap-4">
             <div>
-              <div class="text-white/40 text-xs">Total sales order</div>
+              <div class="text-white/40 text-xs">{{ t('totalSales.orderLabel') }}</div>
               <div class="text-lg font-bold text-white">{{ Math.round(totalOrders) }}</div>
               <div class="h-1 bg-gray-900 rounded-full mt-1">
                 <div class="h-full bg-teal rounded-full" style="width: 55%"></div>
               </div>
             </div>
             <div>
-              <div class="text-white/40 text-xs">Avg. sales per order</div>
+              <div class="text-white/40 text-xs">{{ t('totalSales.avgLabel') }}</div>
               <div class="text-lg font-bold text-white">${{ formattedAvg }}</div>
               <div class="h-1 bg-gray-900 rounded-full mt-1">
                 <div class="h-full bg-teal/70 rounded-full" style="width: 55%"></div>

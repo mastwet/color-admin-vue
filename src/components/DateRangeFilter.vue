@@ -1,4 +1,7 @@
 <script setup>
+import { useI18n } from '../composables/useI18n'
+
+const { t } = useI18n()
 const dateRange = '1 Jun 2025 - 7 Jun 2025'
 const prevDate = '24 Mar-30 Apr 2025'
 </script>
@@ -11,7 +14,7 @@ const prevDate = '24 Mar-30 Apr 2025'
       <i class="fa fa-caret-down text-white/40 text-xs ml-1"></i>
     </button>
     <div class="text-sm text-white/60 font-semibold mt-1 sm:mt-0">
-      compared to <span>{{ prevDate }}</span>
+      {{ t('dateRange.compared') }} <span>{{ prevDate }}</span>
     </div>
   </div>
 </template>

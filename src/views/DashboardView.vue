@@ -1,4 +1,5 @@
 <script setup>
+import { useI18n } from '../composables/useI18n'
 import DateRangeFilter from '../components/DateRangeFilter.vue'
 import TotalSalesCard from '../components/TotalSalesCard.vue'
 import ConversionRateCard from '../components/ConversionRateCard.vue'
@@ -8,19 +9,21 @@ import SessionByLocation from '../components/SessionByLocation.vue'
 import SalesBySocialSource from '../components/SalesBySocialSource.vue'
 import TopProducts from '../components/TopProducts.vue'
 import MarketingCampaign from '../components/MarketingCampaign.vue'
+
+const { t } = useI18n()
 </script>
 
 <template>
   <div>
     <ol class="flex items-center gap-1 text-xs text-white/40 float-right mb-2">
-      <li><a href="#" class="hover:text-white">Home</a></li>
+      <li><a href="#" class="hover:text-white">{{ t('breadcrumb.home') }}</a></li>
       <li>/</li>
-      <li><a href="#" class="hover:text-white">Dashboard</a></li>
+      <li><a href="#" class="hover:text-white">{{ t('breadcrumb.dashboard') }}</a></li>
       <li>/</li>
-      <li class="text-white/60">Dashboard v3</li>
+      <li class="text-white/60">{{ t('dashboard.title') }}</li>
     </ol>
 
-    <h1 class="text-2xl font-semibold text-white mb-3 clear-right">Dashboard v3</h1>
+    <h1 class="text-2xl font-semibold text-white mb-3 clear-right">{{ t('dashboard.title') }}</h1>
 
     <DateRangeFilter />
 

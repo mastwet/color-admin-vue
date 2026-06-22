@@ -1,5 +1,8 @@
 <script setup>
 import { useAnimatedNumber } from '../composables/useAnimatedNumber'
+import { useI18n } from '../composables/useI18n'
+
+const { t } = useI18n()
 
 const countries = [
   { name: 'United States', code: 'US', pct: 39.85 },
@@ -15,7 +18,7 @@ const pcts = countries.map(c => ({ ...c, anim: useAnimatedNumber(c.pct) }))
 <template>
   <div class="bg-gray-800 rounded-lg p-5 mb-4">
     <div class="text-white/40 text-xs font-bold mb-3 flex items-center gap-2">
-      SESSION BY LOCATION <i class="fa fa-info-circle cursor-help"></i>
+      {{ t('sessionLocation.title') }} <i class="fa fa-info-circle cursor-help"></i>
     </div>
     <div class="mb-3 rounded bg-gray-900/50 h-[200px] flex items-center justify-center overflow-hidden relative">
       <div class="absolute inset-0 flex items-center justify-center">
@@ -30,8 +33,8 @@ const pcts = countries.map(c => ({ ...c, anim: useAnimatedNumber(c.pct) }))
         <div class="w-8 h-5 rounded bg-gray-700 flex items-center justify-center text-[10px] font-bold text-white/60 uppercase">
           {{ c.code }}
         </div>
-        <div class="flex-1 text-sm text-white">{{ c.name }}</div>
-        <div class="text-sm text-white/40">{{ c.anim.toFixed(2) }}%</div>
+        <div class="flex-1 text-sm text-white">{{ t('sessionLocation.countries.' + c.code) }}</div>
+        <div class="text-sm text-white/40">{{ c.anim.value.toFixed(2) }}%</div>
       </div>
     </div>
   </div>

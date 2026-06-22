@@ -1,31 +1,23 @@
 <script setup>
 import { ref } from 'vue'
+import { useI18n } from '../composables/useI18n'
+import { useTheme } from '../composables/useTheme'
 
+const { t } = useI18n()
+const { isDark, primaryColor, colorMap, toggleDark, setPrimaryColor } = useTheme()
 const expanded = ref(false)
-const darkMode = ref(true)
-const headerFixed = ref(true)
-const sidebarFixed = ref(true)
 
 const themeColors = [
-  { name: 'Red', class: 'bg-red-500' },
-  { name: 'Pink', class: 'bg-pink-500' },
-  { name: 'Orange', class: 'bg-orange-500' },
-  { name: 'Yellow', class: 'bg-yellow-500' },
-  { name: 'Lime', class: 'bg-lime' },
-  { name: 'Green', class: 'bg-green-500' },
-  { name: 'Default', class: 'bg-teal', active: true },
-  { name: 'Cyan', class: 'bg-cyan-500' },
-  { name: 'Blue', class: 'bg-blue-500' },
-  { name: 'Purple', class: 'bg-purple-500' },
-  { name: 'Indigo', class: 'bg-indigo' },
-  { name: 'Black', class: 'bg-gray-600' }
+  '#ef4444', '#ec4899', '#f97316', '#eab308', '#84cc16', '#22c55e',
+  '#00aca0', '#06b6d4', '#3b82f6', '#a855f7', '#6561e4', '#6b7280'
 ]
 </script>
 
 <template>
   <div class="fixed right-0 top-1/2 -translate-y-1/2 z-50">
     <button
-      class="bg-[#272b30] text-white/60 hover:text-white w-10 h-10 flex items-center justify-center rounded-l-lg border border-r-0 border-white/10"
+      class="text-white/60 hover:text-white w-10 h-10 flex items-center justify-center rounded-l-lg border border-r-0 border-white/10"
+      style="background: var(--bg-card)"
       @click="expanded = !expanded"
     >
       <i class="fa fa-cog"></i>
@@ -35,36 +27,47 @@ const themeColors = [
   <Transition name="slide">
     <div
       v-if="expanded"
-      class="fixed right-0 top-0 bottom-0 w-[300px] bg-[#272b30] z-50 border-l border-white/10 overflow-y-auto"
+      class="fixed right-0 top-0 bottom-0 w-[300px] z-50 border-l overflow-y-auto"
+      style="background: var(--bg-card); border-color: var(--border-color)"
     >
       <div class="p-4">
-        <h5 class="text-white text-sm font-semibold mb-3">App Settings</h5>
+        <h5 class="text-sm font-semibold mb-3" style="color: var(--text-primary)">{{ t('theme.appSettings') }}</h5>
+
+        <!-- Theme Colors -->
         <div class="flex flex-wrap gap-2 mb-4">
           <button
-            v-for="c in themeColors" :key="c.name"
-            :class="[c.class, 'w-6 h-6 rounded-full border-2', c.active ? 'border-white' : 'border-transparent']"
-            :title="c.name"
+            v-for="color in themeColors" :key="color"
+            class="w-6 h-6 rounded-full border-2 transition-transform hover:scale-110"
+            :style="{ backgroundColor: color, borderColor: primaryColor === color ? '#fff' : 'transparent' }"
+            :title="colorMap[color]"
+            @click="setPrimaryColor(color)"
           />
         </div>
-        <div class="border-t border-white/10 pt-3 space-y-3">
+
+        <div class="border-t pt-3 space-y-3" style="border-color: var(--border-color)">
+          <!-- Dark Mode -->
           <div class="flex items-center justify-between">
-            <span class="text-sm text-white">Dark Mode</span>
+            <span class="text-sm" style="color: var(--text-primary)">{{ t('theme.darkMode') }}</span>
             <label class="relative inline-flex items-center cursor-pointer">
-              <input v-model="darkMode" type="checkbox" class="sr-only peer" />
+              <input type="checkbox" class="sr-only peer" :checked="isDark" @change="toggleDark" />
               <div class="w-9 h-5 bg-white/20 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-teal"></div>
             </label>
           </div>
+
+          <!-- Header Fixed -->
           <div class="flex items-center justify-between">
-            <span class="text-sm text-white">Header Fixed</span>
+            <span class="text-sm" style="color: var(--text-primary)">{{ t('theme.headerFixed') }}</span>
             <label class="relative inline-flex items-center cursor-pointer">
-              <input v-model="headerFixed" type="checkbox" class="sr-only peer" />
+              <input type="checkbox" checked class="sr-only peer" />
               <div class="w-9 h-5 bg-white/20 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-teal"></div>
             </label>
           </div>
+
+          <!-- Sidebar Fixed -->
           <div class="flex items-center justify-between">
-            <span class="text-sm text-white">Sidebar Fixed</span>
+            <span class="text-sm" style="color: var(--text-primary)">{{ t('theme.sidebarFixed') }}</span>
             <label class="relative inline-flex items-center cursor-pointer">
-              <input v-model="sidebarFixed" type="checkbox" class="sr-only peer" />
+              <input type="checkbox" checked class="sr-only peer" />
               <div class="w-9 h-5 bg-white/20 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-teal"></div>
             </label>
           </div>

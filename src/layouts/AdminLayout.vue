@@ -28,7 +28,7 @@ function toggleSidebarMobile() {
     />
     <div
       class="transition-all duration-300 pt-[50px]"
-      :class="sidebarMinified ? 'pl-[50px]' : 'pl-[250px]'"
+      :class="sidebarMinified ? 'lg:pl-[50px]' : 'lg:pl-[250px]'"
     >
       <div class="p-6">
         <router-view />

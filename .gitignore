@@ -1,4 +1,31 @@
-node_modules
-dist
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
 .DS_Store
-*.local
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Lock files (keep one)
+pnpm-lock.yaml
+
+# MiMoCode
+.mimocode/
